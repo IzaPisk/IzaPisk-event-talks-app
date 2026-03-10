@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Talks 2026</title>
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --background-color: #f8f9fa;
+            --font-color: #343a40;
+            --card-bg: #ffffff;
+            --card-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            --border-radius: 8px;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            background-color: var(--background-color);
+            color: var(--font-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 0;
+        }
+
+        header p {
+            color: var(--secondary-color);
+            font-size: 1.1rem;
+        }
+
+        .search-container {
+            margin-bottom: 30px;
+        }
+
+        #search-input {
+            width: 100%;
+            padding: 12px;
+            font-size: 1rem;
+            border-radius: var(--border-radius);
+            border: 1px solid #ced4da;
+            box-sizing: border-box;
+        }
+
+        #schedule-container {
+            display: grid;
+            gap: 20px;
+        }
+
+        .talk-card, .break-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+            padding: 25px;
+            display: flex;
+            border-left: 5px solid var(--primary-color);
+        }
+        
+        .break-card {
+            border-left-color: var(--secondary-color);
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .time-slot {
+            flex: 0 0 150px;
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+        
+        .break-card .time-slot {
+             color: var(--secondary-color);
+        }
+
+        .details {
+            flex-grow: 1;
+        }
+
+        .details h2 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+
+        .speakers {
+            font-style: italic;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+
+        .categories {
+            margin-top: 15px;
+        }
+
+        .category-tag {
+            display: inline-block;
+            background-color: #e9ecef;
+            color: #495057;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            font-size: 1.1rem;
+            color: var(--secondary-color);
+        }
+
+        @media (max-width: 600px) {
+            .talk-card {
+                flex-direction: column;
+            }
+            .time-slot {
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Tech Talks 2026</h1>
+            <p>A full day of insightful technical sessions.</p>
+        </header>
+
+        <main>
+            <div class="search-container">
+                <input type="search" id="search-input" placeholder="Search by category (e.g., AI, Web, Security)...">
+            </div>
+            <div id="schedule-container">
+                <!-- Schedule will be rendered here by JavaScript -->
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const scheduleData = [
+            {
+                time: "10:00 AM - 11:00 AM",
+                title: "The Future of Generative AI",
+                speakers: ["Dr. Evelyn Reed"],
+                categories: ["AI", "Machine Learning"],
+                description: "A deep dive into the latest advancements in large language models and their impact on software development and beyond."
+            },
+            {
+                time: "11:10 AM - 12:10 PM",
+                title: "Modern JavaScript Frameworks in 2026",
+                speakers: ["John Doe", "Jane Smith"],
+                categories: ["JavaScript", "Web", "Frontend"],
+                description: "An overview and comparison of the most popular frontend frameworks, highlighting new features and performance benchmarks."
+            },
+            {
+                time: "12:20 PM - 01:20 PM",
+                title: "Securing the Cloud Native Stack",
+                speakers: ["Samira Khan"],
+                categories: ["Security", "Cloud", "DevOps"],
+                description: "Explore best practices for securing containerized applications and Kubernetes clusters in a multi-cloud environment."
+            },
+            {
+                isBreak: true,
+                time: "01:20 PM - 02:20 PM",
+                title: "Lunch Break"
+            },
+            {
+                time: "02:20 PM - 03:20 PM",
+                title: "DevOps Automation Secrets with CI/CD",
+                speakers: ["Alex Johnson"],
+                categories: ["DevOps", "CI/CD"],
+                description: "Learn advanced techniques for building robust, efficient, and scalable continuous integration and delivery pipelines."
+            },
+            {
+                time: "03:30 PM - 04:30 PM",
+                title: "Building Cross-Platform Mobile Apps",
+                speakers: ["Maria Garcia", "Wei Zhang"],
+                categories: ["Mobile", "JavaScript"],
+                description: "A practical guide to developing high-performance mobile applications for both iOS and Android using modern JavaScript-based tools."
+            },
+            {
+                time: "04:40 PM - 05:40 PM",
+                title: "Quantum Computing 101: The Next Frontier",
+                speakers: ["Dr. Ben Carter"],
+                categories: ["Quantum", "AI"],
+                description: "An introductory session to the principles of quantum computing and its potential to revolutionize industries."
+            }
+        ];
+
+        const scheduleContainer = document.getElementById('schedule-container');
+        const searchInput = document.getElementById('search-input');
+
+        const renderSchedule = (items) => {
+            if (items.length === 0) {
+                scheduleContainer.innerHTML = `<div class="no-results">No talks found matching your search.</div>`;
+                return;
+            }
+
+            scheduleContainer.innerHTML = items.map(item => {
+                if (item.isBreak) {
+                    return `
+                        <div class="break-card">
+                            <div class="time-slot">${item.time}</div>
+                            <div class="details">${item.title}</div>
+                        </div>
+                    `;
+                }
+                return `
+                    <div class="talk-card">
+                        <div class="time-slot">${item.time}</div>
+                        <div class="details">
+                            <h2>${item.title}</h2>
+                            <div class="speakers">By: ${item.speakers.join(', ')}</div>
+                            <p>${item.description}</p>
+                            <div class="categories">
+                                ${item.categories.map(cat => `<span class="category-tag">${cat}</span>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        };
+
+        const handleSearch = () => {
+            const searchTerm = searchInput.value.trim().toLowerCase();
+            
+            if (!searchTerm) {
+                renderSchedule(scheduleData);
+                return;
+            }
+
+            const filteredData = scheduleData.filter(item => {
+                if (item.isBreak) return false; // Don't filter out breaks, just hide them during search
+                return item.categories.some(cat => cat.toLowerCase().includes(searchTerm));
+            });
+            
+            renderSchedule(filteredData);
+        };
+
+        searchInput.addEventListener('input', handleSearch);
+
+        // Initial render on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderSchedule(scheduleData);
+        });
+    </script>
+</body>
+</html>
